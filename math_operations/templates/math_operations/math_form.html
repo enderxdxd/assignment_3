@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assignment #3 – Input</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .card { max-width: 420px; padding: 1.5rem; border: 1px solid #ddd; border-radius: 8px; }
+    label { display: block; margin-top: 0.8rem; }
+    input[type="number"] { width: 100%; padding: 0.6rem; margin-top: 0.25rem; }
+    button { margin-top: 1rem; padding: 0.6rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>IST105 – Assignment #3 (Django)</h1>
+  <p>Enter values for <strong>x, y, z</strong> (floats allowed):</p>
+
+  <div class="card">
+    <form action="{% url 'math_operations:math_result' %}" method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Compute</button>
+    </form>
+  </div>
+
+  <p style="margin-top:2rem;color:#555;">
+    This app displays shortcut-operator steps and the final result (<code>x + y + z</code>).
+  </p>
+</body>
+</html>

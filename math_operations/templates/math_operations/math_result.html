@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assignment #3 – Result</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 0.6rem 0.8rem; }
+    th { background: #f5f5f5; text-align: left; }
+    .meta { color: #666; margin: 0.2rem 0; }
+    .btn { display:inline-block; margin-top:1rem; padding:0.6rem 1rem; border:1px solid #333; border-radius:6px; text-decoration:none; color:#333; }
+  </style>
+</head>
+<body>
+  <h1>Assignment #3 – Results</h1>
+  <p class="meta"><strong>Calculation completed at:</strong> {{ completed_at }}</p>
+  <p class="meta"><strong>Ensure your browser shows the EC2 public IP in the URL bar for screenshots.</strong></p>
+
+  <h3>Submitted Inputs</h3>
+  <ul>
+    <li>x: {{ submitted.x }}</li>
+    <li>y: {{ submitted.y }}</li>
+    <li>z: {{ submitted.z }}</li>
+  </ul>
+
+  <h3>Intermediate Steps</h3>
+  <table>
+    <tr><th>Operation</th><th>Value of x</th></tr>
+    {% for s in steps %}
+      <tr><td>{{ s.op }}</td><td>{{ s.value }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h3 style="margin-top:1rem;">Final Result</h3>
+  <p><strong>x + y + z = {{ final_result }}</strong></p>
+
+  <a class="btn" href="{% url 'math_operations:math_form' %}">Back</a>
+</body>
+</html>
